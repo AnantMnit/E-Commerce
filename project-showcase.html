@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Project Showcase</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-gradient {
+            background: linear-gradient(145deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            backdrop-filter: blur(10px);
+        }
+        
+        .mind-map-node {
+            transition: all 0.3s ease;
+        }
+        
+        .mind-map-node:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .flow-line {
+            stroke-dasharray: 5;
+            animation: dash 20s linear infinite;
+        }
+        
+        @keyframes dash {
+            to {
+                stroke-dashoffset: -100;
+            }
+        }
+        
+        .pulse-dot {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+        
+        .tech-card {
+            transition: all 0.3s ease;
+        }
+        
+        .tech-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-card {
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .scroll-indicator {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #1a1a2e;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+    <!-- Hero Section -->
+    <section class="gradient-bg min-h-screen flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute -top-40 -right-40 w-80 h-80 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
+            <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-indigo-500 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000"></div>
+            <div class="absolute top-40 left-40 w-80 h-80 bg-pink-500 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-4000"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-4">
+            <h1 class="text-6xl md:text-8xl font-bold mb-6 tracking-tight">
+                E-Commerce
+                <span class="block text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 to-pink-200">
+                    Platform
+                </span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 text-gray-200 max-w-2xl mx-auto">
+                A full-stack modern e-commerce application with authentication, payments, analytics, and admin dashboard
+            </p>
+            <div class="flex gap-4 justify-center flex-wrap">
+                <button onclick="scrollToSection('features')" class="px-8 py-4 bg-white text-purple-700 rounded-full font-semibold hover:bg-gray-100 transition-all transform hover:scale-105">
+                    Explore Features
+                </button>
+                <button onclick="scrollToSection('mindmap')" class="px-8 py-4 border-2 border-white text-white rounded-full font-semibold hover:bg-white hover:text-purple-700 transition-all transform hover:scale-105">
+                    View Mind Map
+                </button>
+            </div>
+            <div class="mt-16 scroll-indicator">
+                <i class="fas fa-chevron-down text-3xl text-white/70"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Stack Section -->
+    <section id="features" class="py-20 px-4 bg-gray-900">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">Technology Stack</h2>
+            <p class="text-gray-400 text-center mb-12 max-w-2xl mx-auto">Built with modern, industry-standard technologies for optimal performance and user experience</p>
+            
+            <!-- Backend Technologies -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold mb-6 text-center text-purple-400">
+                    <i class="fas fa-server mr-2"></i>Backend
+                </h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                    <div class="tech-card bg-gray-800 p-6 rounded-xl text-center hover:bg-gray-700">
+                        <i class="fab fa-node-js text-4xl text-green-500 mb-3"></i>
+                        <p class="font-semibold">Node.js</p>
+                    </div>
+                    <div class="tech-card bg-gray-800 p-6 rounded-xl text-center hover:bg-gray-700">
+                        <i class="fas fa-server text-4xl text-gray-400 mb-3"></i>
+                        <p class="font-semibold">Express</p>
+                    </div>
+                    <div class="tech-card bg-gray-800 p-6 rounded-xl text-center hover:bg-gray-700">
+                        <i class="fas fa-database text-4xl text-green-600 mb-3"></i>
+                        <p class="font-semibold">MongoDB</p>
+                    </div>
+                    <div class="tech-card bg-gray-800 p-6 rounded-xl text-center hover:bg-gray-700">
+                        <i class="fas fa-bolt text-4xl text-red-500 mb-3"></i>
+                        <p class="font-semibold">Redis</p>
+                    </div>
+                    <div class="tech-card bg-gray-800 p-6 rounded-xl text-center hover:bg-gray-700">
+                        <i class="fas fa-key text-4xl text-yellow-500 mb-3"></i>
+                        <p class="font-semibold">JWT</p>
+                    </div>
+                    <div class="tech-card bg-gray-800 p-6 rounded-xl text-center hover:bg-gray-700">
+                        <i class="fab fa-stripe text-4xl text-purple-500 mb-3"></i>
+                        <p class="font-semibold">Stripe</p>
+                    </div>
+                    <div class="tech-card bg-gray-800 p-6 rounded-xl text-center hover:bg-gray-700">
+                        <i class="fas fa-cloud text-4xl text-blue-400 mb-3"></i>
+                        <p class="font-semibold">Cloudinary</p>
+                    </div>
+                    <div class="tech-card bg-gray-800 p-6 rounded-xl text-center hover:bg-gray-700">
+                        <i class="fas fa-shield-alt text-4xl text-orange-500 mb-3"></i>
+                        <p class="font-semibold">bcryptjs</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Frontend Technologies -->
+            <div>
+                <h3 class="text-2xl font-bold mb-6 text-center text-blue-400">
+                    <i class="fas fa-desktop mr-2"></i>Frontend
+                </h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                    <div class="tech-card bg-gray-800 p-6 rounded-xl text-center hover:bg-gray-700">
+                        <i class="fab fa-react text-4xl text-cyan-400 mb-3"></i>
+                        <p class="font-semibold">React 19</p>
+                    </div>
+                    <div class="tech-card bg-gray-800 p-6 rounded-xl text-center hover:bg-gray-700">
+                        <i class="fas fa-bolt text-4xl text-yellow-400 mb-3"></i>
+                        <p class="font-semibold">Vite</p>
+                    </div>
+                    <div class="tech-card bg-gray-800 p-6 rounded-xl text-center hover:bg-gray-700">
+                        <i class="fas fa-route text-4xl text-red-400 mb-3"></i>
+                        <p class="font-semibold">React Router</p>
+                    </div>
+                    <div class="tech-card bg-gray-800 p-6 rounded-xl text-center hover:bg-gray-700">
+                        <i class="fas fa-cube text-4xl text-blue-300 mb-3"></i>
+                        <p class="font-semibold">Zustand</p>
+                    </div>
+                    <div class="tech-card bg-gray-800 p-6 rounded-xl text-center hover:bg-gray-700">
+                        <i class="fab fa-css3-alt text-4xl text-cyan-500 mb-3"></i>
+                        <p class="font-semibold">TailwindCSS</p>
+                    </div>
+                    <div class="tech-card bg-gray-800 p-6 rounded-xl text-center hover:bg-gray-700">
+                        <i class="fas fa-exchange-alt text-4xl text-green-400 mb-3"></i>
+                        <p class="font-semibold">Axios</p>
+                    </div>
+                    <div class="tech-card bg-gray-800 p-6 rounded-xl text-center hover:bg-gray-700">
+                        <i class="fas fa-chart-line text-4xl text-orange-400 mb-3"></i>
+                        <p class="font-semibold">Recharts</p>
+                    </div>
+                    <div class="tech-card bg-gray-800 p-6 rounded-xl text-center hover:bg-gray-700">
+                        <i class="fas fa-icons text-4xl text-teal-400 mb-3"></i>
+                        <p class="font-semibold">Lucide</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 px-4 bg-gray-800">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">Core Features</h2>
+            <p class="text-gray-400 text-center mb-12 max-w-2xl mx-auto">Comprehensive e-commerce functionality built for scale and user experience</p>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="feature-card bg-gradient-to-br from-purple-600 to-indigo-700 p-6 rounded-2xl">
+                    <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-user-shield text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Authentication System</h3>
+                    <p class="text-gray-200">JWT-based auth with access/refresh tokens, secure password hashing, and role-based access control</p>
+                </div>
+                
+                <div class="feature-card bg-gradient-to-br from-blue-600 to-cyan-700 p-6 rounded-2xl">
+                    <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-box text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Product Management</h3>
+                    <p class="text-gray-200">Full CRUD operations, Cloudinary image uploads, category filtering, and featured products with Redis caching</p>
+                </div>
+                
+                <div class="feature-card bg-gradient-to-br from-green-600 to-teal-700 p-6 rounded-2xl">
+                    <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-shopping-cart text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Shopping Cart</h3>
+                    <p class="text-gray-200">Real-time cart updates, quantity management, persistent storage, and automatic total calculation</p>
+                </div>
+                
+                <div class="feature-card bg-gradient-to-br from-orange-600 to-red-700 p-6 rounded-2xl">
+                    <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-ticket-alt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Coupon System</h3>
+                    <p class="text-gray-200">User-specific coupons, automatic generation for high-value orders, and one-time use validation</p>
+                </div>
+                
+                <div class="feature-card bg-gradient-to-br from-pink-600 to-purple-700 p-6 rounded-2xl">
+                    <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fab fa-stripe-s text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Payment Processing</h3>
+                    <p class="text-gray-200">Stripe integration, secure checkout sessions, automatic order creation, and payment tracking</p>
+                </div>
+                
+                <div class="feature-card bg-gradient-to-br from-indigo-600 to-blue-700 p-6 rounded-2xl">
+                    <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-chart-bar text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Analytics Dashboard</h3>
+                    <p class="text-gray-200">Real-time sales metrics, revenue tracking, visual charts with Recharts, and performance monitoring</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mind Map Section -->
+    <section id="mindmap" class="py-20 px-4 bg-gray-900">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">System Flow Mind Map</h2>
+            <p class="text-gray-400 text-center mb-12 max-w-2xl mx-auto">Interactive visualization of the application's data flow and architecture</p>
+            
+            <!-- Tab Navigation -->
+            <div class="flex flex-wrap justify-center gap-2 mb-8">
+                <button class="tab-btn active px-6 py-3 rounded-full bg-gray-700 font-semibold transition-all" onclick="showTab('auth')">
+                    <i class="fas fa-user-lock mr-2"></i>Authentication
+                </button>
+                <button class="tab-btn px-6 py-3 rounded-full bg-gray-700 font-semibold transition-all" onclick="showTab('product')">
+                    <i class="fas fa-box mr-2"></i>Products
+                </button>
+                <button class="tab-btn px-6 py-3 rounded-full bg-gray-700 font-semibold transition-all" onclick="showTab('cart')">
+                    <i class="fas fa-shopping-cart mr-2"></i>Cart
+                </button>
+                <button class="tab-btn px-6 py-3 rounded-full bg-gray-700 font-semibold transition-all" onclick="showTab('payment')">
+                    <i class="fas fa-credit-card mr-2"></i>Payment
+                </button>
+                <button class="tab-btn px-6 py-3 rounded-full bg-gray-700 font-semibold transition-all" onclick="showTab('analytics')">
+                    <i class="fas fa-chart-line mr-2"></i>Analytics
+                </button>
+            </div>
+            
+            <!-- Tab Contents -->
+            <div id="auth-tab" class="tab-content active">
+                <div class="bg-gray-800 rounded-2xl p-8">
+                    <svg viewBox="0 0 800 400" class="w-full h-auto">
+                        <!-- Flow Lines -->
+                        <line x1="100" y1="200" x2="250" y2="200" stroke="#667eea" stroke-width="3" class="flow-line"/>
+                        <line x1="350" y1="200" x2="450" y2="200" stroke="#667eea" stroke-width="3" class="flow-line"/>
+                        <line x1="550" y1="200" x2="650" y2="200" stroke="#667eea" stroke-width="3" class="flow-line"/>
+                        <line x1="700" y1="200" x2="700" y2="300" stroke="#667eea" stroke-width="3" class="flow-line"/>
+                        
+                        <!-- Nodes -->
+                        <g class="mind-map-node">
+                            <rect x="0" y="170" width="100" height="60" rx="10" fill="#667eea"/>
+                            <text x="50" y="205" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Signup/Login</text>
+                        </g>
+                        
+                        <g class="mind-map-node">
+                            <rect x="250" y="170" width="100" height="60" rx="10" fill="#764ba2"/>
+                            <text x="300" y="195" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Validate</text>
+                            <text x="300" y="210" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Credentials</text>
+                        </g>
+                        
+                        <g class="mind-map-node">
+                            <rect x="450" y="170" width="100" height="60" rx="10" fill="#f093fb"/>
+                            <text x="500" y="195" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Generate</text>
+                            <text x="500" y="210" text-anchor="middle" fill="white" font-size="11" font-weight="bold">JWT Tokens</text>
+                        </g>
+                        
+                        <g class="mind-map-node">
+                            <rect x="650" y="170" width="100" height="60" rx="10" fill="#4facfe"/>
+                            <text x="700" y="195" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Store in</text>
+                            <text x="700" y="210" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Redis</text>
+                        </g>
+                        
+                        <g class="mind-map-node">
+                            <rect x="650" y="300" width="100" height="60" rx="10" fill="#43e97b"/>
+                            <text x="700" y="325" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Set</text>
+                            <text x="700" y="340" text-anchor="middle" fill="white" font-size="11" font-weight="bold">HttpOnly Cookies</text>
+                        </g>
+                        
+                        <!-- Labels -->
+                        <text x="175" y="190" text-anchor="middle" fill="#667eea" font-size="10">Submit</text>
+                        <text x="400" y="190" text-anchor="middle" fill="#667eea" font-size="10">Hash & Verify</text>
+                        <text x="600" y="190" text-anchor="middle" fill="#667eea" font-size="10">Access + Refresh</text>
+                        <text x="720" y="250" text-anchor="middle" fill="#667eea" font-size="10">Cache</text>
+                    </svg>
+                </div>
+            </div>
+            
+            <div id="product-tab" class="tab-content">
+                <div class="bg-gray-800 rounded-2xl p-8">
+                    <svg viewBox="0 0 800 400" class="w-full h-auto">
+                        <!-- Flow Lines -->
+                        <line x1="100" y1="200" x2="250" y2="200" stroke="#667eea" stroke-width="3" class="flow-line"/>
+                        <line x1="350" y1="200" x2="450" y2="200" stroke="#667eea" stroke-width="3" class="flow-line"/>
+                        <line x1="550" y1="200" x2="650" y2="200" stroke="#667eea" stroke-width="3" class="flow-line"/>
+                        <line x1="700" y1="200" x2="700" y2="100" stroke="#667eea" stroke-width="3" class="flow-line"/>
+                        <line x1="700" y1="200" x2="700" y2="300" stroke="#667eea" stroke-width="3" class="flow-line"/>
+                        
+                        <!-- Nodes -->
+                        <g class="mind-map-node">
+                            <rect x="0" y="170" width="100" height="60" rx="10" fill="#667eea"/>
+                            <text x="50" y="195" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Admin</text>
+                            <text x="50" y="210" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Dashboard</text>
+                        </g>
+                        
+                        <g class="mind-map-node">
+                            <rect x="250" y="170" width="100" height="60" rx="10" fill="#764ba2"/>
+                            <text x="300" y="195" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Upload to</text>
+                            <text x="300" y="210" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Cloudinary</text>
+                        </g>
+                        
+                        <g class="mind-map-node">
+                            <rect x="450" y="170" width="100" height="60" rx="10" fill="#f093fb"/>
+                            <text x="500" y="195" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Store in</text>
+                            <text x="500" y="210" text-anchor="middle" fill="white" font-size="11" font-weight="bold">MongoDB</text>
+                        </g>
+                        
+                        <g class="mind-map-node">
+                            <rect x="650" y="170" width="100" height="60" rx="10" fill="#4facfe"/>
+                            <text x="700" y="195" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Cache in</text>
+                            <text x="700" y="210" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Redis</text>
+                        </g>
+                        
+                        <g class="mind-map-node">
+                            <rect x="650" y="40" width="100" height="60" rx="10" fill="#43e97b"/>
+                            <text x="700" y="65" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Display</text>
+                            <text x="700" y="80" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Products</text>
+                        </g>
+                        
+                        <g class="mind-map-node">
+                            <rect x="650" y="300" width="100" height="60" rx="10" fill="#fa709a"/>
+                            <text x="700" y="325" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Toggle</text>
+                            <text x="700" y="340" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Featured</text>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+            
+            <div id="cart-tab" class="tab-content">
+                <div class="bg-gray-800 rounded-2xl p-8">
+                    <svg viewBox="0 0 800 400" class="w-full h-auto">
+                        <!-- Flow Lines -->
+                        <line x1="100" y1="200" x2="250" y2="200" stroke="#667eea" stroke-width="3" class="flow-line"/>
+                        <line x1="350" y1="200" x2="450" y2="200" stroke="#667eea" stroke-width="3" class="flow-line"/>
+                        <line x1="550" y1="200" x2="650" y2="200" stroke="#667eea" stroke-width="3" class="flow-line"/>
+                        <line x1="700" y1="200" x2="700" y2="300" stroke="#667eea" stroke-width="3" class="flow-line"/>
+                        
+                        <!-- Nodes -->
+                        <g class="mind-map-node">
+                            <rect x="0" y="170" width="100" height="60" rx="10" fill="#667eea"/>
+                            <text x="50" y="195" text-anchor="middle" fill="white" font-size="12" font-weight="bold">User</text>
+                            <text x="50" y="210" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Browses</text>
+                        </g>
+                        
+                        <g class="mind-map-node">
+                            <rect x="250" y="170" width="100" height="60" rx="10" fill="#764ba2"/>
+                            <text x="300" y="195" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Add to Cart</text>
+                            <text x="300" y="210" text-anchor="middle" fill="white" font-size="11" font-weight="bold">(Zustand + DB)</text>
+                        </g>
+                        
+                        <g class="mind-map-node">
+                            <rect x="450" y="170" width="100" height="60" rx="10" fill="#f093fb"/>
+                            <text x="500" y="195" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Apply</text>
+                            <text x="500" y="210" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Coupon</text>
+                        </g>
+                        
+                        <g class="mind-map-node">
+                            <rect x="650" y="170" width="100" height="60" rx="10" fill="#4facfe"/>
+                            <text x="700" y="195" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Calculate</text>
+                            <text x="700" y="210" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Totals</text>
+                        </g>
+                        
+                        <g class="mind-map-node">
+                            <rect x="650" y="300" width="100" height="60" rx="10" fill="#43e97b"/>
+                            <text x="700" y="325" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Proceed to</text>
+                            <text x="700" y="340" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Checkout</text>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+            
+            <div id="payment-tab" class="tab-content">
+                <div class="bg-gray-800 rounded-2xl p-8">
+                    <svg viewBox="0 0 900 400" class="w-full h-auto">
+                        <!-- Flow Lines -->
+                        <line x1="100" y1="200" x2="200" y2="200" stroke="#667eea" stroke-width="3" class="flow-line"/>
+                        <line x1="300" y1="200" x2="400" y2="200" stroke="#667eea" stroke-width="3" class="flow-line"/>
+                        <line x1="500" y1="200" x2="600" y2="200" stroke="#667eea" stroke-width="3" class="flow-line"/>
+                        <line x1="700" y1="200" x2="800" y2="200" stroke="#667eea" stroke-width="3" class="flow-line"/>
+                        <line x1="850" y1="200" x2="850" y2="100" stroke="#43e97b" stroke-width="3" class="flow-line"/>
+                        <line x1="850" y1="200" x2="850" y2="300" stroke="#fa709a" stroke-width="3" class="flow-line"/>
+                        
+                        <!-- Nodes -->
+                        <g class="mind-map-node">
+                            <rect x="0" y="170" width="100" height="60" rx="10" fill="#667eea"/>
+                            <text x="50" y="195" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Cart</text>
+                            <text x="50" y="210" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Review</text>
+                        </g>
+                        
+                        <g class="mind-map-node">
+                            <rect x="200" y="170" width="100" height="60" rx="10" fill="#764ba2"/>
+                            <text x="250" y="195" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Create Stripe</text>
+                            <text x="250" y="210" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Session</text>
+                        </g>
+                        
+                        <g class="mind-map-node">
+                            <rect x="400" y="170" width="100" height="60" rx="10" fill="#f093fb"/>
+                            <text x="450" y="195" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Apply</text>
+                            <text x="450" y="210" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Coupon</text>
+                        </g>
+                        
+                        <g class="mind-map-node">
+                            <rect x="600" y="170" width="100" height="60" rx="10" fill="#4facfe"/>
+                            <text x="650" y="195" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Stripe</text>
+                            <text x="650" y="210" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Payment</text>
+                        </g>
+                        
+                        <g class="mind-map-node">
+                            <rect x="800" y="170" width="100" height="60" rx="10" fill="#fa709a"/>
+                            <text x="850" y="195" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Payment</text>
+                            <text x="850" y="210" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Result</text>
+                        </g>
+                        
+                        <g class="mind-map-node">
+                            <rect x="800" y="40" width="100" height="60" rx="10" fill="#43e97b"/>
+                            <text x="850" y="65" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Create Order</text>
+                            <text x="850" y="80" text-anchor="middle" fill="white" font-size="11" font-weight="bold">+ Clear Cart</text>
+                        </g>
+                        
+                        <g class="mind-map-node">
+                            <rect x="800" y="300" width="100" height="60" rx="10" fill="#ff6b6b"/>
+                            <text x="850" y="325" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Show</text>
+                            <text x="850" y="340" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Error</text>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+            
+            <div id="analytics-tab" class="tab-content">
+                <div class="bg-gray-800 rounded-2xl p-8">
+                    <svg viewBox="0 0 800 400" class="w-full h-auto">
+                        <!-- Flow Lines -->
+                        <line x1="100" y1="200" x2="250" y2="200" stroke="#667eea" stroke-width="3" class="flow-line"/>
+                        <line x1="350" y1="200" x2="450" y2="200" stroke="#667eea" stroke-width="3" class="flow-line"/>
+                        <line x1="550" y1="200" x2="650" y2="200" stroke="#667eea" stroke-width="3" class="flow-line"/>
+                        <line x1="700" y1="200" x2="700" y2="300" stroke="#667eea" stroke-width="3" class="flow-line"/>
+                        
+                        <!-- Nodes -->
+                        <g class="mind-map-node">
+                            <rect x="0" y="170" width="100" height="60" rx="10" fill="#667eea"/>
+                            <text x="50" y="195" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Admin</text>
+                            <text x="50" y="210" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Dashboard</text>
+                        </g>
+                        
+                        <g class="mind-map-node">
+                            <rect x="250" y="170" width="100" height="60" rx="10" fill="#764ba2"/>
+                            <text x="300" y="195" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Fetch Sales</text>
+                            <text x="300" y="210" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Data</text>
+                        </g>
+                        
+                        <g class="mind-map-node">
+                            <rect x="450" y="170" width="100" height="60" rx="10" fill="#f093fb"/>
+                            <text x="500" y="195" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Calculate</text>
+                            <text x="500" y="210" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Metrics</text>
+                        </g>
+                        
+                        <g class="mind-map-node">
+                            <rect x="650" y="170" width="100" height="60" rx="10" fill="#4facfe"/>
+                            <text x="700" y="195" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Display</text>
+                            <text x="700" y="210" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Charts</text>
+                        </g>
+                        
+                        <g class="mind-map-node">
+                            <rect x="650" y="300" width="100" height="60" rx="10" fill="#43e97b"/>
+                            <text x="700" y="325" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Real-time</text>
+                            <text x="700" y="340" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Updates</text>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Database Schema Section -->
+    <section class="py-20 px-4 bg-gray-800">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">Database Schema</h2>
+            <p class="text-gray-400 text-center mb-12 max-w-2xl mx-auto">MongoDB data models with relationships and validation</p>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-gray-900 p-6 rounded-xl border border-purple-500/30">
+                    <h3 class="text-xl font-bold text-purple-400 mb-4">
+                        <i class="fas fa-user mr-2"></i>User
+                    </h3>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center"><span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span>name: String</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span>email: String (unique)</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span>password: String (hashed)</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span>cartItems: Array</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span>role: String (customer/admin)</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gray-900 p-6 rounded-xl border border-blue-500/30">
+                    <h3 class="text-xl font-bold text-blue-400 mb-4">
+                        <i class="fas fa-box mr-2"></i>Product
+                    </h3>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center"><span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span>name: String</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span>description: String</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span>price: Number</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span>image: String (Cloudinary)</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span>category: String</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span>isFeatured: Boolean</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gray-900 p-6 rounded-xl border border-green-500/30">
+                    <h3 class="text-xl font-bold text-green-400 mb-4">
+                        <i class="fas fa-shopping-bag mr-2"></i>Order
+                    </h3>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center"><span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span>user: ObjectId</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span>products: Array</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span>totalAmount: Number</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span>stripeSessionId: String</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gray-900 p-6 rounded-xl border border-orange-500/30">
+                    <h3 class="text-xl font-bold text-orange-400 mb-4">
+                        <i class="fas fa-ticket-alt mr-2"></i>Coupon
+                    </h3>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center"><span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span>code: String (unique)</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span>discountPercentage: Number</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span>expirationDate: Date</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span>userId: ObjectId</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span>isActive: Boolean</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- API Endpoints Section -->
+    <section class="py-20 px-4 bg-gray-900">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">API Endpoints</h2>
+            <p class="text-gray-400 text-center mb-12 max-w-2xl mx-auto">RESTful API architecture with proper HTTP methods and authentication</p>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-gray-800 p-6 rounded-xl">
+                    <h3 class="text-xl font-bold text-purple-400 mb-4">
+                        <i class="fas fa-user-lock mr-2"></i>Authentication
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between bg-gray-700 p-3 rounded-lg">
+                            <span class="text-green-400 font-mono text-sm">POST</span>
+                            <span class="text-gray-300 text-sm">/api/auth/signup</span>
+                        </div>
+                        <div class="flex items-center justify-between bg-gray-700 p-3 rounded-lg">
+                            <span class="text-green-400 font-mono text-sm">POST</span>
+                            <span class="text-gray-300 text-sm">/api/auth/login</span>
+                        </div>
+                        <div class="flex items-center justify-between bg-gray-700 p-3 rounded-lg">
+                            <span class="text-green-400 font-mono text-sm">POST</span>
+                            <span class="text-gray-300 text-sm">/api/auth/logout</span>
+                        </div>
+                        <div class="flex items-center justify-between bg-gray-700 p-3 rounded-lg">
+                            <span class="text-green-400 font-mono text-sm">POST</span>
+                            <span class="text-gray-300 text-sm">/api/auth/refresh-token</span>
+                        </div>
+                        <div class="flex items-center justify-between bg-gray-700 p-3 rounded-lg">
+                            <span class="text-blue-400 font-mono text-sm">GET</span>
+                            <span class="text-gray-300 text-sm">/api/auth/profile</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-800 p-6 rounded-xl">
+                    <h3 class="text-xl font-bold text-blue-400 mb-4">
+                        <i class="fas fa-box mr-2"></i>Products
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between bg-gray-700 p-3 rounded-lg">
+                            <span class="text-blue-400 font-mono text-sm">GET</span>
+                            <span class="text-gray-300 text-sm">/api/products</span>
+                        </div>
+                        <div class="flex items-center justify-between bg-gray-700 p-3 rounded-lg">
+                            <span class="text-blue-400 font-mono text-sm">GET</span>
+                            <span class="text-gray-300 text-sm">/api/products/featured</span>
+                        </div>
+                        <div class="flex items-center justify-between bg-gray-700 p-3 rounded-lg">
+                            <span class="text-green-400 font-mono text-sm">POST</span>
+                            <span class="text-gray-300 text-sm">/api/products</span>
+                        </div>
+                        <div class="flex items-center justify-between bg-gray-700 p-3 rounded-lg">
+                            <span class="text-red-400 font-mono text-sm">DELETE</span>
+                            <span class="text-gray-300 text-sm">/api/products/:id</span>
+                        </div>
+                        <div class="flex items-center justify-between bg-gray-700 p-3 rounded-lg">
+                            <span class="text-yellow-400 font-mono text-sm">PATCH</span>
+                            <span class="text-gray-300 text-sm">/api/products/:id/featured</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-800 p-6 rounded-xl">
+                    <h3 class="text-xl font-bold text-green-400 mb-4">
+                        <i class="fas fa-shopping-cart mr-2"></i>Cart
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between bg-gray-700 p-3 rounded-lg">
+                            <span class="text-blue-400 font-mono text-sm">GET</span>
+                            <span class="text-gray-300 text-sm">/api/cart</span>
+                        </div>
+                        <div class="flex items-center justify-between bg-gray-700 p-3 rounded-lg">
+                            <span class="text-green-400 font-mono text-sm">POST</span>
+                            <span class="text-gray-300 text-sm">/api/cart</span>
+                        </div>
+                        <div class="flex items-center justify-between bg-gray-700 p-3 rounded-lg">
+                            <span class="text-red-400 font-mono text-sm">DELETE</span>
+                            <span class="text-gray-300 text-sm">/api/cart</span>
+                        </div>
+                        <div class="flex items-center justify-between bg-gray-700 p-3 rounded-lg">
+                            <span class="text-yellow-400 font-mono text-sm">PUT</span>
+                            <span class="text-gray-300 text-sm">/api/cart/:id</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-800 p-6 rounded-xl">
+                    <h3 class="text-xl font-bold text-pink-400 mb-4">
+                        <i class="fas fa-credit-card mr-2"></i>Payments
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between bg-gray-700 p-3 rounded-lg">
+                            <span class="text-green-400 font-mono text-sm">POST</span>
+                            <span class="text-gray-300 text-sm">/api/payments/create-checkout-session</span>
+                        </div>
+                        <div class="flex items-center justify-between bg-gray-700 p-3 rounded-lg">
+                            <span class="text-green-400 font-mono text-sm">POST</span>
+                            <span class="text-gray-300 text-sm">/api/payments/checkout-success</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Security Features Section -->
+    <section class="py-20 px-4 bg-gray-800">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">Security Features</h2>
+            <p class="text-gray-400 text-center mb-12 max-w-2xl mx-auto">Enterprise-grade security measures implemented throughout the application</p>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-gradient-to-br from-green-600 to-teal-700 p-6 rounded-2xl">
+                    <div class="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-cookie text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">HttpOnly Cookies</h3>
+                    <p class="text-gray-200">Prevents XSS attacks by making cookies inaccessible to JavaScript</p>
+                </div>
+                
+                <div class="bg-gradient-to-br from-blue-600 to-indigo-700 p-6 rounded-2xl">
+                    <div class="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-clock text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Token Expiration</h3>
+                    <p class="text-gray-200">Access tokens (15min) and refresh tokens (7d) for enhanced security</p>
+                </div>
+                
+                <div class="bg-gradient-to-br from-purple-600 to-pink-700 p-6 rounded-2xl">
+                    <div class="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-lock text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Password Hashing</h3>
+                    <p class="text-gray-200">bcrypt with salt rounds for secure password storage</p>
+                </div>
+                
+                <div class="bg-gradient-to-br from-orange-600 to-red-700 p-6 rounded-2xl">
+                    <div class="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-database text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Redis Token Storage</h3>
+                    <p class="text-gray-200">Secure refresh token management with Redis caching</p>
+                </div>
+                
+                <div class="bg-gradient-to-br from-pink-600 to-rose-700 p-6 rounded-2xl">
+                    <div class="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-user-shield text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Role-Based Access</h3>
+                    <p class="text-gray-200">Admin-only routes and actions with proper authorization</p>
+                </div>
+                
+                <div class="bg-gradient-to-br from-cyan-600 to-blue-700 p-6 rounded-2xl">
+                    <div class="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-key text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Environment Variables</h3>
+                    <p class="text-gray-200">Sensitive data protection with .env configuration</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="gradient-bg py-12 px-4">
+        <div class="max-w-7xl mx-auto text-center">
+            <h3 class="text-3xl font-bold mb-4">E-Commerce Platform</h3>
+            <p class="text-gray-200 mb-6">A modern full-stack application built with best practices</p>
+            <div class="flex justify-center gap-4">
+                <a href="#" class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-all">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="#" class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-all">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="#" class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-all">
+                    <i class="fab fa-twitter"></i>
+                </a>
+            </div>
+            <p class="mt-8 text-gray-300 text-sm">© 2024 E-Commerce Project. Built with ❤️</p>
+        </div>
+    </footer>
+
+    <script>
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+        
+        function showTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName + '-tab').classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.closest('.tab-btn').classList.add('active');
+        }
+        
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.feature-card, .tech-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

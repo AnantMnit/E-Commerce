@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Project Showcase</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #030014;
+            overflow-x: hidden;
+        }
+
+        .code-font {
+            font-family: 'Fira Code', monospace;
+        }
+        
+        /* Cyberpunk Neon Glows */
+        .neon-mesh {
+            background-image: 
+                radial-gradient(at 80% 20%, hsla(260,72%,15%,1) 0px, transparent 50%),
+                radial-gradient(at 20% 80%, hsla(240,75%,13%,1) 0px, transparent 50%);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .glass-card-hover {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card-hover:hover {
+            transform: translateY(-6px) scale(1.01);
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(139, 92, 246, 0.4);
+            box-shadow: 0 12px 40px 0 rgba(139, 92, 246, 0.15);
+        }
+        
+        /* Infinite Carousel Animation */
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-250px * 8)); }
+        }
+
+        .slider-track {
+            animation: scroll 30s linear infinite;
+        }
+        
+        .slider-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* SVG Flow Line Animation */
+        .flow-line-dash {
+            stroke-dasharray: 8;
+            animation: dash 4s linear infinite;
+        }
+        
+        @keyframes dash {
+            to { stroke-dashoffset: -40; }
+        }
+        
+        /* Active Tab Styling */
+        .tab-btn-active {
+            background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+            border-color: transparent;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #030014; }
+        ::-webkit-scrollbar-thumb { background: #3b2d54; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #5c448c; }
+    </style>
+</head>
+<body class="text-gray-100 antialiased neon-mesh min-h-screen">
+
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-12">
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-indigo-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 left-1/3 w-[400px] h-[400px] bg-purple-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto text-center px-6 relative z-10">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-6 backdrop-blur-md">
+                <span class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span>
+                <span class="text-xs font-semibold tracking-wide text-purple-200 uppercase">Production Ready Architecture</span>
+            </div>
+
+            <h1 class="text-5xl md:text-8xl font-extrabold mb-8 tracking-tight leading-none">
+                Next-Gen E-Commerce 
+                <span class="block mt-2 text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-indigo-200 to-cyan-400">
+                    Engine Application
+                </span>
+            </h1>
+            
+            <p class="text-lg md:text-xl mb-12 text-gray-400 max-w-3xl mx-auto font-light leading-relaxed">
+                An ultra-secure, high-performance full-stack ecosystem engineered with automated caching, real-time advanced business metrics, and seamless payment gateways.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <button onclick="scrollToSection('features')" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-violet-600 to-indigo-600 text-white rounded-xl font-medium shadow-lg hover:shadow-violet-500/20 transition-all duration-300 transform hover:-translate-y-0.5">
+                    Explore Key Architecture
+                </button>
+                <button onclick="scrollToSection('mindmap')" class="w-full sm:w-auto px-8 py-4 bg-white/5 border border-white/10 text-white rounded-xl font-medium hover:bg-white/10 transition-all duration-300 backdrop-blur-md">
+                    Interactive System Flow Map
+                </button>
+            </div>
+            
+            <div class="mt-24 animate-bounce opacity-50">
+                <i class="fas fa-chevron-down text-2xl text-gray-400"></i>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 bg-black/40 border-y border-white/5 overflow-hidden relative">
+        <div class="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from(#030014) to-transparent z-10 pointer-events-none"></div>
+        <div class="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from(#030014) to-transparent z-10 pointer-events-none"></div>
+        
+        <div class="flex slider-track gap-8 w-[calc(250px*16)]">
+            <div class="flex items-center gap-3 bg-white/5 px-6 py-3 rounded-xl border border-white/5 min-w-[220px]"><i class="fab fa-node-js text-green-400 text-2xl"></i> <span class="font-medium">Node.js Runtime</span></div>
+            <div class="flex items-center gap-3 bg-white/5 px-6 py-3 rounded-xl border border-white/5 min-w-[220px]"><i class="fab fa-react text-cyan-400 text-2xl"></i> <span class="font-medium">React 19 Frontend</span></div>
+            <div class="flex items-center gap-3 bg-white/5 px-6 py-3 rounded-xl border border-white/5 min-w-[220px]"><i class="fas fa-database text-green-500 text-2xl"></i> <span class="font-medium">MongoDB Database</span></div>
+            <div class="flex items-center gap-3 bg-white/5 px-6 py-3 rounded-xl border border-white/5 min-w-[220px]"><i class="fas fa-bolt text-red-400 text-2xl"></i> <span class="font-medium">Redis In-Memory</span></div>
+            <div class="flex items-center gap-3 bg-white/5 px-6 py-3 rounded-xl border border-white/5 min-w-[220px]"><i class="fab fa-stripe text-indigo-400 text-2xl"></i> <span class="font-medium">Stripe API Terminal</span></div>
+            <div class="flex items-center gap-3 bg-white/5 px-6 py-3 rounded-xl border border-white/5 min-w-[220px]"><i class="fas fa-shield-alt text-orange-400 text-2xl"></i> <span class="font-medium">JWT Secure Core</span></div>
+            <div class="flex items-center gap-3 bg-white/5 px-6 py-3 rounded-xl border border-white/5 min-w-[220px]"><i class="fas fa-cloud text-blue-400 text-2xl"></i> <span class="font-medium">Cloudinary Storage</span></div>
+            <div class="flex items-center gap-3 bg-white/5 px-6 py-3 rounded-xl border border-white/5 min-w-[220px]"><i class="fas fa-chart-line text-yellow-400 text-2xl"></i> <span class="font-medium">Zustand Hub State</span></div>
+            
+            <div class="flex items-center gap-3 bg-white/5 px-6 py-3 rounded-xl border border-white/5 min-w-[220px]"><i class="fab fa-node-js text-green-400 text-2xl"></i> <span class="font-medium">Node.js Runtime</span></div>
+            <div class="flex items-center gap-3 bg-white/5 px-6 py-3 rounded-xl border border-white/5 min-w-[220px]"><i class="fab fa-react text-cyan-400 text-2xl"></i> <span class="font-medium">React 19 Frontend</span></div>
+            <div class="flex items-center gap-3 bg-white/5 px-6 py-3 rounded-xl border border-white/5 min-w-[220px]"><i class="fas fa-database text-green-500 text-2xl"></i> <span class="font-medium">MongoDB Database</span></div>
+            <div class="flex items-center gap-3 bg-white/5 px-6 py-3 rounded-xl border border-white/5 min-w-[220px]"><i class="fas fa-bolt text-red-400 text-2xl"></i> <span class="font-medium">Redis In-Memory</span></div>
+            <div class="flex items-center gap-3 bg-white/5 px-6 py-3 rounded-xl border border-white/5 min-w-[220px]"><i class="fab fa-stripe text-indigo-400 text-2xl"></i> <span class="font-medium">Stripe API Terminal</span></div>
+            <div class="flex items-center gap-3 bg-white/5 px-6 py-3 rounded-xl border border-white/5 min-w-[220px]"><i class="fas fa-shield-alt text-orange-400 text-2xl"></i> <span class="font-medium">JWT Secure Core</span></div>
+            <div class="flex items-center gap-3 bg-white/5 px-6 py-3 rounded-xl border border-white/5 min-w-[220px]"><i class="fas fa-cloud text-blue-400 text-2xl"></i> <span class="font-medium">Cloudinary Storage</span></div>
+            <div class="flex items-center gap-3 bg-white/5 px-6 py-3 rounded-xl border border-white/5 min-w-[220px]"><i class="fas fa-chart-line text-yellow-400 text-2xl"></i> <span class="font-medium">Zustand Hub State</span></div>
+        </div>
+    </section>
+
+    <section id="features" class="py-32 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-20">
+            <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">Core Structural Engines</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto font-light">Engineered with micro-level details optimized to maximize reliability, visual processing speeds, and data safety parameters.</p>
+        </div>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="glass-card glass-card-hover p-8 rounded-2xl relative overflow-hidden group">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-violet-500/5 rounded-full blur-2xl group-hover:bg-violet-500/10 transition-all"></div>
+                <div class="w-14 h-14 bg-violet-500/10 rounded-xl flex items-center justify-center mb-6 text-violet-400 border border-violet-500/20 shadow-inner">
+                    <i class="fas fa-user-shield text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3 text-white">Dynamic Cryptography Engine</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">JWT structures with standalone short-lived access lifespans backed alongside isolated cryptographic HttpOnly cookies for dynamic anti-XSS posture.</p>
+            </div>
+            
+            <div class="glass-card glass-card-hover p-8 rounded-2xl relative overflow-hidden group">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-cyan-500/5 rounded-full blur-2xl group-hover:bg-cyan-500/10 transition-all"></div>
+                <div class="w-14 h-14 bg-cyan-500/10 rounded-xl flex items-center justify-center mb-6 text-cyan-400 border border-cyan-500/20 shadow-inner">
+                    <i class="fas fa-box text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3 text-white">Product Pipeline Hub</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Granular operational panel built for complete real-time content changes, linked up natively with automated visual image resizing assets across distributed cloud systems.</p>
+            </div>
+            
+            <div class="glass-card glass-card-hover p-8 rounded-2xl relative overflow-hidden group">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 rounded-full blur-2xl group-hover:bg-emerald-500/10 transition-all"></div>
+                <div class="w-14 h-14 bg-emerald-500/10 rounded-xl flex items-center justify-center mb-6 text-emerald-400 border border-emerald-500/20 shadow-inner">
+                    <i class="fas fa-shopping-cart text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3 text-white">Low-Latency Cart Nodes</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Lightweight centralized runtime states guaranteeing immediate cross-tab item count transformations synchronizing automatically into remote data clusters.</p>
+            </div>
+            
+            <div class="glass-card glass-card-hover p-8 rounded-2xl relative overflow-hidden group">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-amber-500/5 rounded-full blur-2xl group-hover:bg-amber-500/10 transition-all"></div>
+                <div class="w-14 h-14 bg-amber-500/10 rounded-xl flex items-center justify-center mb-6 text-amber-400 border border-amber-500/20 shadow-inner">
+                    <i class="fas fa-ticket-alt text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3 text-white">Intelligent Coupon Ledger</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Programmatic campaign systems that dynamically compute variable discounts, track strict usage limitations, and deploy autonomous loyalty awards safely.</p>
+            </div>
+            
+            <div class="glass-card glass-card-hover p-8 rounded-2xl relative overflow-hidden group">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-500/5 rounded-full blur-2xl group-hover:bg-indigo-500/10 transition-all"></div>
+                <div class="w-14 h-14 bg-indigo-500/10 rounded-xl flex items-center justify-center mb-6 text-indigo-400 border border-indigo-500/20 shadow-inner">
+                    <i class="fab fa-stripe-s text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3 text-white">Encrypted Stripe Gateway</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Direct payment integrations connecting fully verified external billing components to internal asynchronous transaction tracking databases securely.</p>
+            </div>
+            
+            <div class="glass-card glass-card-hover p-8 rounded-2xl relative overflow-hidden group">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-rose-500/5 rounded-full blur-2xl group-hover:bg-rose-500/10 transition-all"></div>
+                <div class="w-14 h-14 bg-rose-500/10 rounded-xl flex items-center justify-center mb-6 text-rose-400 border border-rose-500/20 shadow-inner">
+                    <i class="fas fa-chart-bar text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3 text-white">Real-Time BI Analytics</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">High-performance tracking dashboards formatting massive datasets instantly into interactive, clean multi-axis visual performance charts.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="mindmap" class="py-24 bg-black/30 border-y border-white/5 relative">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-extrabold tracking-tight mb-4">Architecture Map & Stream Processes</h2>
+                <p class="text-gray-400 font-light max-w-xl mx-auto">Select a service branch below to inspect real-time data pipelines and interactive process flows.</p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-3 mb-12">
+                <button class="tab-btn tab-btn-active px-6 py-3 rounded-xl text-sm font-semibold border border-white/10 transition-all duration-300 flex items-center gap-2" onclick="showTab('auth', event)">
+                    <i class="fas fa-user-lock text-purple-400"></i> Authentication System
+                </button>
+                <button class="tab-btn px-6 py-3 rounded-xl text-sm font-semibold border border-white/10 bg-white/5 hover:bg-white/10 transition-all duration-300 flex items-center gap-2" onclick="showTab('product', event)">
+                    <i class="fas fa-box text-blue-400"></i> Product Architecture
+                </button>
+                <button class="tab-btn px-6 py-3 rounded-xl text-sm font-semibold border border-white/10 bg-white/5 hover:bg-white/10 transition-all duration-300 flex items-center gap-2" onclick="showTab('cart', event)">
+                    <i class="fas fa-shopping-cart text-emerald-400"></i> Shopping Carts
+                </button>
+                <button class="tab-btn px-6 py-3 rounded-xl text-sm font-semibold border border-white/10 bg-white/5 hover:bg-white/10 transition-all duration-300 flex items-center gap-2" onclick="showTab('payment', event)">
+                    <i class="fas fa-credit-card text-amber-400"></i> Secure Payments
+                </button>
+                <button class="tab-btn px-6 py-3 rounded-xl text-sm font-semibold border border-white/10 bg-white/5 hover:bg-white/10 transition-all duration-300 flex items-center gap-2" onclick="showTab('analytics', event)">
+                    <i class="fas fa-chart-line text-rose-400"></i> Telemetry & Metrics
+                </button>
+            </div>
+            
+            <div class="glass-card rounded-2xl p-6 md:p-10 border border-white/10 bg-black/20 shadow-2xl">
+                
+                <div id="auth-tab" class="tab-content block animate-[fadeIn_0.5s_ease]">
+                    <div class="grid lg:grid-cols-3 gap-8 items-center">
+                        <div class="space-y-4 lg:col-span-1">
+                            <span class="text-xs font-bold tracking-wider uppercase text-purple-400">Secure Vault Framework</span>
+                            <h4 class="text-2xl font-bold">Authentication Flow</h4>
+                            <p class="text-gray-400 text-sm leading-relaxed">Demonstrates credentials traversing salt-hashing layers, generating asymmetric web tokens, and configuring client-side runtime parameters safely.</p>
+                            <div class="p-4 bg-white/5 border border-white/5 rounded-xl text-xs space-y-2 text-gray-400">
+                                <div class="flex justify-between"><span>Token Rotation:</span><span class="text-purple-300 font-medium">Automatic</span></div>
+                                <div class="flex justify-between"><span>Storage Matrix:</span><span class="text-purple-300 font-medium">Redis Core / HttpOnly</span></div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-2 bg-black/40 p-4 rounded-xl border border-white/5">
+                            <svg viewBox="0 0 800 240" class="w-full h-auto">
+                                <g transform="translate(10, 20)">
+                                    <line x1="120" y1="100" x2="240" y2="100" stroke="#8b5cf6" stroke-width="2" class="flow-line-dash" />
+                                    <line x1="360" y1="100" x2="480" y2="100" stroke="#8b5cf6" stroke-width="2" class="flow-line-dash" />
+                                    <line x1="600" y1="100" x2="720" y2="100" stroke="#8b5cf6" stroke-width="2" class="flow-line-dash" />
+                                    
+                                    <rect x="0" y="65" width="120" height="70" rx="12" fill="#1e1b4b" stroke="#8b5cf6" stroke-width="1.5"/>
+                                    <text x="60" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Client Payload</text>
+                                    <text x="60" y="118" text-anchor="middle" fill="#a78bfa" font-size="10">Login/Signup</text>
+
+                                    <rect x="240" y="65" width="120" height="70" rx="12" fill="#2e1065" stroke="#a78bfa" stroke-width="1.5"/>
+                                    <text x="300" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Bcrypt Salt Hub</text>
+                                    <text x="300" y="118" text-anchor="middle" fill="#c084fc" font-size="10">Match Testing</text>
+
+                                    <rect x="480" y="65" width="120" height="70" rx="12" fill="#4c1d95" stroke="#c084fc" stroke-width="1.5"/>
+                                    <text x="540" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">JWT Tokenizer</text>
+                                    <text x="540" y="118" text-anchor="middle" fill="#e9d5ff" font-size="10">Dual Token Build</text>
+
+                                    <rect x="660" y="65" width="120" height="70" rx="12" fill="#065f46" stroke="#34d399" stroke-width="1.5"/>
+                                    <text x="720" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Redis & Cookie</text>
+                                    <text x="720" y="118" text-anchor="middle" fill="#a7f3d0" font-size="10">Protected Sync</text>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="product-tab" class="tab-content hidden animate-[fadeIn_0.5s_ease]">
+                    <div class="grid lg:grid-cols-3 gap-8 items-center">
+                        <div class="space-y-4 lg:col-span-1">
+                            <span class="text-xs font-bold tracking-wider uppercase text-blue-400">Content Optimization Pipeline</span>
+                            <h4 class="text-2xl font-bold">Product Life Cycle</h4>
+                            <p class="text-gray-400 text-sm leading-relaxed">Monitors the administrative initialization operations passing files directly through automated multi-region visual optimization nodes.</p>
+                            <div class="p-4 bg-white/5 border border-white/5 rounded-xl text-xs space-y-2 text-gray-400">
+                                <div class="flex justify-between"><span>Cache Strategy:</span><span class="text-blue-300 font-medium">Automatic Purging</span></div>
+                                <div class="flex justify-between"><span>Assets Engine:</span><span class="text-blue-300 font-medium">Cloudinary Edge CDN</span></div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-2 bg-black/40 p-4 rounded-xl border border-white/5">
+                            <svg viewBox="0 0 800 240" class="w-full h-auto">
+                                <g transform="translate(10, 20)">
+                                    <line x1="120" y1="100" x2="240" y2="100" stroke="#3b82f6" stroke-width="2" class="flow-line-dash" />
+                                    <line x1="360" y1="100" x2="480" y2="100" stroke="#3b82f6" stroke-width="2" class="flow-line-dash" />
+                                    <line x1="600" y1="100" x2="720" y2="100" stroke="#3b82f6" stroke-width="2" class="flow-line-dash" />
+                                    
+                                    <rect x="0" y="65" width="120" height="70" rx="12" fill="#1e3a8a" stroke="#3b82f6" stroke-width="1.5"/>
+                                    <text x="60" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Admin Panel</text>
+                                    <text x="60" y="118" text-anchor="middle" fill="#93c5fd" font-size="10">Form Validation</text>
+
+                                    <rect x="240" y="65" width="120" height="70" rx="12" fill="#172554" stroke="#60a5fa" stroke-width="1.5"/>
+                                    <text x="300" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Cloudinary</text>
+                                    <text x="300" y="118" text-anchor="middle" fill="#bfdbfe" font-size="10">Image Hosting</text>
+
+                                    <rect x="480" y="65" width="120" height="70" rx="12" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5"/>
+                                    <text x="540" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">MongoDB Clusters</text>
+                                    <text x="540" y="118" text-anchor="middle" fill="#cbd5e1" font-size="10">Data Persistent</text>
+
+                                    <rect x="660" y="65" width="120" height="70" rx="12" fill="#581c87" stroke="#a855f7" stroke-width="1.5"/>
+                                    <text x="720" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Redis Invalidation</text>
+                                    <text x="720" y="118" text-anchor="middle" fill="#e9d5ff" font-size="10">Instant Sync</text>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="cart-tab" class="tab-content hidden animate-[fadeIn_0.5s_ease]">
+                    <div class="grid lg:grid-cols-3 gap-8 items-center">
+                        <div class="space-y-4 lg:col-span-1">
+                            <span class="text-xs font-bold tracking-wider uppercase text-emerald-400">Distributed State Sync</span>
+                            <h4 class="text-2xl font-bold">State Management</h4>
+                            <p class="text-gray-400 text-sm leading-relaxed">Maintains absolute synchronization across user runtime engines and remote persistent standard database mirrors smoothly.</p>
+                            <div class="p-4 bg-white/5 border border-white/5 rounded-xl text-xs space-y-2 text-gray-400">
+                                <div class="flex justify-between"><span>Local State:</span><span class="text-emerald-300 font-medium">Zustand Hook Core</span></div>
+                                <div class="flex justify-between"><span>DB Synchronization:</span><span class="text-emerald-300 font-medium">Asynchronous Debounced</span></div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-2 bg-black/40 p-4 rounded-xl border border-white/5">
+                            <svg viewBox="0 0 800 240" class="w-full h-auto">
+                                <g transform="translate(10, 20)">
+                                    <line x1="120" y1="100" x2="240" y2="100" stroke="#10b981" stroke-width="2" class="flow-line-dash" />
+                                    <line x1="360" y1="100" x2="480" y2="100" stroke="#10b981" stroke-width="2" class="flow-line-dash" />
+                                    <line x1="600" y1="100" x2="720" y2="100" stroke="#10b981" stroke-width="2" class="flow-line-dash" />
+                                    
+                                    <rect x="0" y="65" width="120" height="70" rx="12" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+                                    <text x="60" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Product Grid</text>
+                                    <text x="60" y="118" text-anchor="middle" fill="#a7f3d0" font-size="10">User Interaction</text>
+
+                                    <rect x="240" y="65" width="120" height="70" rx="12" fill="#022c22" stroke="#34d399" stroke-width="1.5"/>
+                                    <text x="300" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Zustand Storage</text>
+                                    <text x="300" y="118" text-anchor="middle" fill="#d1fae5" font-size="10">In-Memory Cache</text>
+
+                                    <rect x="480" y="65" width="120" height="70" rx="12" fill="#111827" stroke="#4b5563" stroke-width="1.5"/>
+                                    <text x="540" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Cart Math Controller</text>
+                                    <text x="540" y="118" text-anchor="middle" fill="#9ca3af" font-size="10">Coupon Check</text>
+
+                                    <rect x="660" y="65" width="120" height="70" rx="12" fill="#78350f" stroke="#f59e0b" stroke-width="1.5"/>
+                                    <text x="720" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Checkout Link</text>
+                                    <text x="720" y="118" text-anchor="middle" fill="#fef3c7" font-size="10">Ready Terminal</text>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="payment-tab" class="tab-content hidden animate-[fadeIn_0.5s_ease]">
+                    <div class="grid lg:grid-cols-3 gap-8 items-center">
+                        <div class="space-y-4 lg:col-span-1">
+                            <span class="text-xs font-bold tracking-wider uppercase text-amber-400">PCI-Compliant Matrix</span>
+                            <h4 class="text-2xl font-bold">Transaction Path</h4>
+                            <p class="text-gray-400 text-sm leading-relaxed">Handles encrypted tokens, constructs secure remote stripe verification instances, and executes item tracking clearouts perfectly.</p>
+                            <div class="p-4 bg-white/5 border border-white/5 rounded-xl text-xs space-y-2 text-gray-400">
+                                <div class="flex justify-between"><span>Integration Engine:</span><span class="text-amber-300 font-medium">Stripe Webhooks</span></div>
+                                <div class="flex justify-between"><span>Security Class:</span><span class="text-amber-300 font-medium">PCI Standard Level 1</span></div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-2 bg-black/40 p-4 rounded-xl border border-white/5">
+                            <svg viewBox="0 0 800 240" class="w-full h-auto">
+                                <g transform="translate(10, 20)">
+                                    <line x1="120" y1="100" x2="240" y2="100" stroke="#f59e0b" stroke-width="2" class="flow-line-dash" />
+                                    <line x1="360" y1="100" x2="480" y2="100" stroke="#f59e0b" stroke-width="2" class="flow-line-dash" />
+                                    <line x1="600" y1="100" x2="720" y2="100" stroke="#f59e0b" stroke-width="2" class="flow-line-dash" />
+                                    
+                                    <rect x="0" y="65" width="120" height="70" rx="12" fill="#78350f" stroke="#f59e0b" stroke-width="1.5"/>
+                                    <text x="60" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Cart Outflow</text>
+                                    <text x="60" y="118" text-anchor="middle" fill="#fde68a" font-size="10">Verify Aggregates</text>
+
+                                    <rect x="240" y="65" width="120" height="70" rx="12" fill="#4c1d95" stroke="#8b5cf6" stroke-width="1.5"/>
+                                    <text x="300" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Stripe Node</text>
+                                    <text x="300" y="118" text-anchor="middle" fill="#ddd6fe" font-size="10">Session Create</text>
+
+                                    <rect x="480" y="65" width="120" height="70" rx="12" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+                                    <text x="540" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Secure Vault</text>
+                                    <text x="540" y="118" text-anchor="middle" fill="#94a3b8" font-size="10">External Network</text>
+
+                                    <rect x="660" y="65" width="120" height="70" rx="12" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+                                    <text x="720" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Invoice Created</text>
+                                    <text x="720" y="118" text-anchor="middle" fill="#a7f3d0" font-size="10">Database Cleared</text>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="analytics-tab" class="tab-content hidden animate-[fadeIn_0.5s_ease]">
+                    <div class="grid lg:grid-cols-3 gap-8 items-center">
+                        <div class="space-y-4 lg:col-span-1">
+                            <span class="text-xs font-bold tracking-wider uppercase text-rose-400">BI Business Intelligence</span>
+                            <h4 class="text-2xl font-bold">Telemetry Aggregation</h4>
+                            <p class="text-gray-400 text-sm leading-relaxed">Direct pipeline parsing financial indices into scalable analytical render engines instantly.</p>
+                            <div class="p-4 bg-white/5 border border-white/5 rounded-xl text-xs space-y-2 text-gray-400">
+                                <div class="flex justify-between"><span>Chart Render Engine:</span><span class="text-rose-300 font-medium">Recharts Reactive Matrix</span></div>
+                                <div class="flex justify-between"><span>Data Rate:</span><span class="text-rose-300 font-medium">Instant Dynamic Queries</span></div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-2 bg-black/40 p-4 rounded-xl border border-white/5">
+                            <svg viewBox="0 0 800 240" class="w-full h-auto">
+                                <g transform="translate(10, 20)">
+                                    <line x1="120" y1="100" x2="240" y2="100" stroke="#f43f5e" stroke-width="2" class="flow-line-dash" />
+                                    <line x1="360" y1="100" x2="480" y2="100" stroke="#f43f5e" stroke-width="2" class="flow-line-dash" />
+                                    <line x1="600" y1="100" x2="720" y2="100" stroke="#f43f5e" stroke-width="2" class="flow-line-dash" />
+                                    
+                                    <rect x="0" y="65" width="120" height="70" rx="12" fill="#881337" stroke="#f43f5e" stroke-width="1.5"/>
+                                    <text x="60" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Order Manifest</text>
+                                    <text x="60" y="118" text-anchor="middle" fill="#fecdd3" font-size="10">Raw Input Capture</text>
+
+                                    <rect x="240" y="65" width="120" height="70" rx="12" fill="#4c0519" stroke="#fb7185" stroke-width="1.5"/>
+                                    <text x="300" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Mongo Aggregator</text>
+                                    <text x="300" y="118" text-anchor="middle" fill="#ffe4e6" font-size="10">Summation Node</text>
+
+                                    <rect x="480" y="65" width="120" height="70" rx="12" fill="#1e1b4b" stroke="#6366f1" stroke-width="1.5"/>
+                                    <text x="540" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">API Telemetry</text>
+                                    <text x="540" y="118" text-anchor="middle" fill="#c7d2fe" font-size="10">Structured JSON Output</text>
+
+                                    <rect x="660" y="65" width="120" height="70" rx="12" fill="#030014" stroke="#e2e8f0" stroke-width="1.5"/>
+                                    <text x="720" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Dashboard View</text>
+                                    <text x="720" y="118" text-anchor="middle" fill="#94a3b8" font-size="10">Visual Graphs Active</text>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-20">
+            <h2 class="text-4xl font-extrabold tracking-tight mb-4">Object Schema Blueprints</h2>
+            <p class="text-gray-400 font-light max-w-xl mx-auto">High-level architectural look inside our active database schema structures.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="glass-card rounded-2xl p-6 border border-white/5 code-font">
+                <div class="flex items-center justify-between mb-4 border-b border-white/10 pb-3">
+                    <div class="flex items-center gap-2 text-purple-400">
+                        <i class="fas fa-user-circle"></i> <span class="text-sm font-semibold text-gray-200">User Schema</span>
+                    </div>
+                    <span class="text-[10px] bg-purple-500/10 text-purple-300 px-2 py-0.5 rounded border border-purple-500/20">Collection</span>
+                </div>
+                <pre class="text-xs text-purple-200/80 space-y-1 overflow-x-auto">
+{
+  name: <span class="text-amber-300">String</span>,
+  email: <span class="text-amber-300">String</span>,
+  hash: <span class="text-amber-300">String</span>,
+  cart: <span class="text-cyan-300">Array</span>,
+  role: <span class="text-emerald-300">"customer"</span>
+}</pre>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 border border-white/5 code-font">
+                <div class="flex items-center justify-between mb-4 border-b border-white/10 pb-3">
+                    <div class="flex items-center gap-2 text-blue-400">
+                        <i class="fas fa-box-open"></i> <span class="text-sm font-semibold text-gray-200">Product Schema</span>
+                    </div>
+                    <span class="text-[10px] bg-blue-500/10 text-blue-300 px-2 py-0.5 rounded border border-blue-500/20">Collection</span>
+                </div>
+                <pre class="text-xs text-blue-200/80 space-y-1 overflow-x-auto">
+{
+  title: <span class="text-amber-300">String</span>,
+  price: <span class="text-rose-300">Number</span>,
+  imageCDN: <span class="text-amber-300">String</span>,
+  tag: <span class="text-amber-300">String</span>,
+  featured: <span class="text-teal-300">Boolean</span>
+}</pre>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 border border-white/5 code-font">
+                <div class="flex items-center justify-between mb-4 border-b border-white/10 pb-3">
+                    <div class="flex items-center gap-2 text-emerald-400">
+                        <i class="fas fa-file-invoice"></i> <span class="text-sm font-semibold text-gray-200">Order Schema</span>
+                    </div>
+                    <span class="text-[10px] bg-emerald-500/10 text-emerald-300 px-2 py-0.5 rounded border border-emerald-500/20">Collection</span>
+                </div>
+                <pre class="text-xs text-emerald-200/80 space-y-1 overflow-x-auto">
+{
+  userRef: <span class="text-purple-300">ObjectId</span>,
+  items: <span class="text-cyan-300">Array</span>,
+  invoiceSum: <span class="text-rose-300">Number</span>,
+  stripeId: <span class="text-amber-300">String</span>
+}</pre>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 border border-white/5 code-font">
+                <div class="flex items-center justify-between mb-4 border-b border-white/10 pb-3">
+                    <div class="flex items-center gap-2 text-amber-400">
+                        <i class="fas fa-ticket-alt"></i> <span class="text-sm font-semibold text-gray-200">Coupon Schema</span>
+                    </div>
+                    <span class="text-[10px] bg-amber-500/10 text-amber-300 px-2 py-0.5 rounded border border-amber-500/20">Collection</span>
+                </div>
+                <pre class="text-xs text-amber-200/80 space-y-1 overflow-x-auto">
+{
+  codeID: <span class="text-emerald-300">String</span>,
+  cutRatio: <span class="text-rose-300">Number</span>,
+  expiry: <span class="text-amber-300">Date</span>,
+  owner: <span class="text-purple-300">ObjectId</span>,
+  live: <span class="text-teal-300">Boolean</span>
+}</pre>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-black/20 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl font-extrabold tracking-tight mb-4">RESTful API Architecture Matrix</h2>
+                <p class="text-gray-400 font-light max-w-xl mx-auto">Microservice routing nodes featuring standardized response parameters and access gateway locks.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-purple-400 mb-2 px-2 flex items-center gap-2">
+                        <i class="fas fa-lock"></i> Gatekeeper Context Routes
+                    </h3>
+                    <div class="glass-card rounded-xl p-4 flex items-center justify-between border border-white/5 hover:border-purple-500/30 transition-all">
+                        <div class="flex items-center gap-4"><span class="bg-purple-500/10 text-purple-400 border border-purple-500/20 px-3 py-1 rounded text-xs font-bold font-mono">POST</span> <span class="text-sm text-gray-300 font-mono">/api/auth/signup</span></div>
+                        <span class="text-xs text-gray-500">Public Gateway</span>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 flex items-center justify-between border border-white/5 hover:border-purple-500/30 transition-all">
+                        <div class="flex items-center gap-4"><span class="bg-purple-500/10 text-purple-400 border border-purple-500/20 px-3 py-1 rounded text-xs font-bold font-mono">POST</span> <span class="text-sm text-gray-300 font-mono">/api/auth/login</span></div>
+                        <span class="text-xs text-gray-500">Public Gateway</span>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 flex items-center justify-between border border-white/5 hover:border-purple-500/30 transition-all">
+                        <div class="flex items-center gap-4"><span class="bg-purple-500/10 text-purple-400 border border-purple-500/20 px-3 py-1 rounded text-xs font-bold font-mono">POST</span> <span class="text-sm text-gray-300 font-mono">/api/auth/refresh-token</span></div>
+                        <span class="text-xs text-purple-400/80">Encrypted Automated</span>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 flex items-center justify-between border border-white/5 hover:border-purple-500/30 transition-all">
+                        <div class="flex items-center gap-4"><span class="bg-blue-500/10 text-blue-400 border border-blue-500/20 px-3 py-1 rounded text-xs font-bold font-mono">GET</span> <span class="text-sm text-gray-300 font-mono">/api/auth/profile</span></div>
+                        <span class="text-xs text-amber-400">Token Locked</span>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-blue-400 mb-2 px-2 flex items-center gap-2">
+                        <i class="fas fa-boxes"></i> Inventory Stream Routing
+                    </h3>
+                    <div class="glass-card rounded-xl p-4 flex items-center justify-between border border-white/5 hover:border-blue-500/30 transition-all">
+                        <div class="flex items-center gap-4"><span class="bg-blue-500/10 text-blue-400 border border-blue-500/20 px-3 py-1 rounded text-xs font-bold font-mono">GET</span> <span class="text-sm text-gray-300 font-mono">/api/products</span></div>
+                        <span class="text-xs text-gray-500">Public Reading</span>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 flex items-center justify-between border border-white/5 hover:border-blue-500/30 transition-all">
+                        <div class="flex items-center gap-4"><span class="bg-purple-500/10 text-purple-400 border border-purple-500/20 px-3 py-1 rounded text-xs font-bold font-mono">POST</span> <span class="text-sm text-gray-300 font-mono">/api/products</span></div>
+                        <span class="text-xs text-rose-400 font-semibold">Admin Protection</span>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 flex items-center justify-between border border-white/5 hover:border-blue-500/30 transition-all">
+                        <div class="flex items-center gap-4"><span class="bg-rose-500/10 text-rose-400 border border-rose-500/20 px-3 py-1 rounded text-xs font-bold font-mono">DELETE</span> <span class="text-sm text-gray-300 font-mono">/api/products/:id</span></div>
+                        <span class="text-xs text-rose-400 font-semibold">Admin Protection</span>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 flex items-center justify-between border border-white/5 hover:border-blue-500/30 transition-all">
+                        <div class="flex items-center gap-4"><span class="bg-amber-500/10 text-amber-400 border border-amber-500/20 px-3 py-1 rounded text-xs font-bold font-mono">PATCH</span> <span class="text-sm text-gray-300 font-mono">/api/products/:id/featured</span></div>
+                        <span class="text-xs text-rose-400 font-semibold">Admin Protection</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-20">
+            <h2 class="text-4xl font-extrabold tracking-tight mb-4">Hardened Defense Guardrails</h2>
+            <p class="text-gray-400 font-light max-w-xl mx-auto">Active security measures deployed standard across all endpoints.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="glass-card p-6 rounded-2xl border border-white/5 flex gap-4 items-start">
+                <div class="p-3 bg-purple-500/10 rounded-xl text-purple-400 border border-purple-500/10"><i class="fas fa-cookie-bite text-xl"></i></div>
+                <div><h4 class="font-bold text-white mb-1">HttpOnly Sandbox</h4><p class="text-gray-400 text-xs leading-relaxed">Isolates cookie components completely out of reach from web browser code access commands.</p></div>
+            </div>
+            <div class="glass-card p-6 rounded-2xl border border-white/5 flex gap-4 items-start">
+                <div class="p-3 bg-blue-500/10 rounded-xl text-blue-400 border border-blue-500/10"><i class="fas fa-history text-xl"></i></div>
+                <div><h4 class="font-bold text-white mb-1">Time Expiring Lifespans</h4><p class="text-gray-400 text-xs leading-relaxed">Runs short 15-minute access sequences backed up securely alongside 7-day storage keys.</p></div>
+            </div>
+            <div class="glass-card p-6 rounded-2xl border border-white/5 flex gap-4 items-start">
+                <div class="p-3 bg-emerald-500/10 rounded-xl text-emerald-400 border border-emerald-500/10"><i class="fas fa-key text-xl"></i></div>
+                <div><h4 class="font-bold text-white mb-1">Salt Hashing Matrix</h4><p class="text-gray-400 text-xs leading-relaxed">Runs computational cryptographic salt sequences on passwords prior to database migrations.</p></div>
+            </div>
+            <div class="glass-card p-6 rounded-2xl border border-white/5 flex gap-4 items-start">
+                <div class="p-3 bg-amber-500/10 rounded-xl text-amber-400 border border-amber-500/10"><i class="fas fa-server text-xl"></i></div>
+                <div><h4 class="font-bold text-white mb-1">Redis Storage Matrix</h4><p class="text-gray-400 text-xs leading-relaxed">Monitors session key structures inside highly secure dedicated in-memory datastores.</p></div>
+            </div>
+            <div class="glass-card p-6 rounded-2xl border border-white/5 flex gap-4 items-start">
+                <div class="p-3 bg-rose-500/10 rounded-xl text-rose-400 border border-rose-500/10"><i class="fas fa-user-shield text-xl"></i></div>
+                <div><h4 class="font-bold text-white mb-1">Granular Role Validation</h4><p class="text-gray-400 text-xs leading-relaxed">Restricts access to administrative capabilities using explicit server-side gateway locks.</p></div>
+            </div>
+            <div class="glass-card p-6 rounded-2xl border border-white/5 flex gap-4 items-start">
+                <div class="p-3 bg-cyan-500/10 rounded-xl text-cyan-400 border border-cyan-500/10"><i class="fas fa-sliders-h text-xl"></i></div>
+                <div><h4 class="font-bold text-white mb-1">Environment Isolation</h4><p class="text-gray-400 text-xs leading-relaxed">Hides configuration metrics completely from the source code via specialized environment variables.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-white/10 bg-black/60 backdrop-blur-md py-16 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <h3 class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-violet-400 to-indigo-200">E-Commerce System Platform</h3>
+                <p class="text-xs text-gray-500 mt-1">Enterprise Ready Open Architecture Framework.</p>
+            </div>
+            <div class="flex gap-4">
+                <a href="#" class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center hover:bg-white/10 border border-white/10 text-gray-400 hover:text-white transition-all"><i class="fab fa-github"></i></a>
+                <a href="#" class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center hover:bg-white/10 border border-white/10 text-gray-400 hover:text-white transition-all"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center hover:bg-white/10 border border-white/10 text-gray-400 hover:text-white transition-all"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p class="text-[11px] text-gray-600 font-mono">© 2026 Engine Ecosystem Hub. Built with care.</p>
+        </div>
+    </footer>
+
+    <script>
+        function scrollToSection(sectionId) {
+            const target = document.getElementById(sectionId);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+        
+        function showTab(tabName, event) {
+            // Hide all tab content elements cleanly
+            document.querySelectorAll('.tab-content').forEach(contentNode => {
+                contentNode.classList.add('hidden');
+                contentNode.classList.remove('block');
+            });
+            
+            // Remove active classes from all control buttons
+            document.querySelectorAll('.tab-btn').forEach(btnNode => {
+                btnNode.classList.remove('tab-btn-active', 'bg-gradient-to-r', 'from-violet-600', 'to-indigo-600');
+                btnNode.classList.add('bg-white/5');
+            });
+            
+            // Activate target view element
+            const activeDisplayTarget = document.getElementById(tabName + '-tab');
+            activeDisplayTarget.classList.remove('hidden');
+            activeDisplayTarget.classList.add('block');
+            
+            // Style active trigger button
+            const activeTriggerBtn = event.currentTarget;
+            activeTriggerBtn.classList.remove('bg-white/5');
+            activeTriggerBtn.classList.add('tab-btn-active');
+        }
+
+        // On-Scroll Smooth Visual Revealer Logic
+        const dynamicScrollObserver = new IntersectionObserver((detectedEntries) => {
+            detectedEntries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.remove('opacity-0', 'translate-y-6');
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                }
+            });
+        }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
+        
+        document.querySelectorAll('.glass-card').forEach(elementCard => {
+            elementCard.classList.add('opacity-0', 'translate-y-6', 'transition-all', 'duration-700', 'ease-out');
+            dynamicScrollObserver.observe(elementCard);
+        });
+    </script>
+</body>
+</html>
